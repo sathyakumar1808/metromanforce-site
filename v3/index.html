@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Man Force: security guards in Madurai</title>
+<meta name="claude:search" content="Sample one-page website for a security guard agency in Madurai, styled like a guard post's duty board with a live shift clock. Lists the sites it guards, the founder, safety tips and contact details. Navy, red and khaki with a hand-drawn gate scene, in light and dark themes.">
+<meta name="description" content="Trained, background-checked security guards for apartments, hospitals, schools and IT companies in Madurai. Support line open 24 hours a day.">
+<meta name="theme-color" content="#0e1d4a">
+<link rel="icon" href="img/mark-navy.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('mmf-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, firm, like a supervisor briefing a new client.
+   IDEA: the guard post's duty board: a big painted name, a shift clock, a post register.
+   PICTURE: a hand-drawn gate post with a guard on duty, day or night with the theme.
+   COLOUR and TYPE: MMF navy and signal red, uniform khaki as support; Big Shoulders Display (signage) + Public Sans.
+   LAYOUT: name stacked large left, the post right; the duty board strip; register rows; founder; habits; office. */
+:root{
+  --navy:#0e1d4a;--red:#e3141b;--khaki:#b9a777;--khaki-soft:#e8e1cc;
+  --bg:#f7f8fa;--panel:#ffffff;--ink:#0e1d4a;--soft:#3d4a6b;--line:#d5d9e3;--board:#0e1d4a;--board-ink:#f7f8fa;
+  --lamp-o:.12;--sky1:#9cc6f5;--sky2:#dcebfb;--ground:#2b3a5f;--wall:#1b2b56;--lamp:rgba(255,236,170,.0);--win:#e7d9a6;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#09122b;--panel:#101d40;--ink:#f2f4f9;--soft:#b8c1d8;--line:#24335c;--board:#e3141b;--board-ink:#fff;--khaki-soft:#2a2c35;
+  --lamp-o:1;--sky1:#050b1f;--sky2:#1a2a5c;--ground:#050a1a;--wall:#14214a;--lamp:rgba(255,236,170,.35);--win:#ffd77a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1240px,100% - 2*max(5vw,20px));margin-inline:auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,56px)}
+h3{font-size:26px;font-weight:600}
+p{margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--panel);padding:10px 14px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 26px/1 "Big Shoulders Display",sans-serif}
+.logo img{width:34px;height:34px}
+:root[data-theme=dark] .l-navy,:root[data-theme=light] .l-white{display:none}
+nav.links{display:flex;gap:22px;margin-left:auto;font-weight:500}
+nav.links a{text-decoration:none;padding:10px 0}
+nav.links a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#c40f15}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.theme{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--ink);font:500 15px "Public Sans";cursor:pointer;padding:0 12px}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.name{font-size:clamp(68px,10.5vw,148px);line-height:.86;letter-spacing:.005em;text-transform:none}
+.name span{display:block}
+.name span:nth-child(2){color:var(--red)}
+.hero .what{margin-top:22px;font-size:clamp(20px,2vw,24px);font-weight:500;max-width:30ch}
+.hero .lead{margin-top:14px;color:var(--soft);max-width:48ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.post{width:100%;aspect-ratio:5/4;border-radius:6px;overflow:hidden;display:block}
+
+/* duty board: the memorable thing */
+.board{background:var(--board);color:var(--board-ink)}
+.board .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.board .cell{padding:22px 20px;border-left:1px solid rgba(255,255,255,.18)}
+.board .cell:first-child{border-left:0;padding-left:0}
+.board .k{font-size:14px;opacity:.8}
+.board .v{font:800 34px/1.1 "Big Shoulders Display",sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.board .v small{font:500 15px "Public Sans";opacity:.85;margin-left:6px}
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3ee07a;margin-right:8px;vertical-align:2px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+
+section.band{padding:clamp(56px,8vw,104px) 0}
+.head{display:grid;gap:12px;margin-bottom:36px;max-width:62ch}
+.head p{color:var(--soft);font-size:19px}
+
+/* post register */
+.register{width:100%;border-collapse:collapse;font-size:17px}
+.register th{font:600 15px "Public Sans";color:var(--soft);text-align:left;padding:0 16px 12px 0;border-bottom:2px solid var(--ink)}
+.register td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.register td:first-child{font:800 26px/1.1 "Big Shoulders Display",sans-serif;width:24%}
+.register td:last-child{white-space:nowrap;font-weight:500}
+.tag{display:inline-block;background:var(--khaki-soft);border-radius:3px;padding:2px 8px;margin:2px 4px 2px 0;font-size:15px}
+
+/* founder */
+.founder{background:var(--panel);border-block:1px solid var(--line)}
+.founder .wrap{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:end}
+.founder img{width:100%;max-width:400px;max-height:580px;object-fit:contain;object-position:bottom;display:block;margin:40px auto 0}
+.founder .txt{padding-bottom:clamp(40px,6vw,88px);display:grid;gap:18px;align-self:center}
+.role{font-weight:700;color:var(--red)}
+:root[data-theme=dark] .role{color:#ff6d72}
+.founder ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:14px}
+.founder li{padding-left:22px;position:relative}
+.founder li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--khaki)}
+
+/* steps + checks */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:0 0 56px;counter-reset:s}
+.steps li{border-top:4px solid var(--red);padding-top:16px;counter-increment:s}
+.steps li::before{content:"Step " counter(s);font-weight:700;color:var(--soft);font-size:15px;display:block;margin-bottom:6px}
+.steps h3{font-size:28px}
+.steps p{color:var(--soft);margin-top:6px}
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.checks div{background:var(--bg);padding:22px}
+.checks b{display:block;font-size:18px;margin-bottom:6px}
+.checks p{color:var(--soft);font-size:16px}
+.small{margin-top:18px;color:var(--soft);font-size:15px}
+
+/* habits */
+.habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.habits div{padding:18px 0;border-bottom:1px solid var(--line)}
+.habits b{display:block;font-size:18px}
+.habits p{color:var(--soft)}
+
+/* office */
+.office{background:var(--navy);color:#f2f4f9}
+:root[data-theme=dark] .office{background:#050b1d}
+.office .wrap{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.office h2{font-size:clamp(44px,6vw,76px)}
+.office .phone{font:800 clamp(36px,4.6vw,56px)/1 "Big Shoulders Display",sans-serif;text-decoration:none;display:inline-block;margin:18px 0 8px}
+.office address{font-style:normal;font-size:19px;line-height:1.5}
+.office .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.office .btn-line{border-color:#f2f4f9;color:#f2f4f9}
+.office .btn-line:hover{background:#f2f4f9;color:var(--navy)}
+.office .meta{display:grid;gap:18px}
+.office .meta span{display:block;font-size:15px;opacity:.75}
+footer{padding:22px 0 90px;font-size:15px;color:var(--soft)}
+
+.callbar{display:none}
+@media (max-width:900px){
+  nav.links{display:none}
+  .hero .wrap,.founder .wrap,.office .wrap{grid-template-columns:1fr}
+  .board .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board .cell:nth-child(3){border-left:0;padding-left:0}
+  .board .cell{border-top:1px solid rgba(255,255,255,.18)}
+  .checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .founder .txt{padding-bottom:0}
+  .founder img{max-width:320px}
+}
+@media (max-width:600px){
+  .bar .btn-red{display:none}
+  .theme{margin-left:auto}
+  .hero{padding-top:32px}
+  .steps,.habits,.checks{grid-template-columns:1fr}
+  .register thead{display:none}
+  .register tr{display:grid;padding:16px 0;border-bottom:1px solid var(--line)}
+  .register td{border:0;padding:3px 0;width:auto!important;white-space:normal!important}
+  .callbar{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;position:fixed;inset:auto 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:6}
+}
+@media (prefers-reduced-motion:reduce){.pulse,.beam{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><img class="l-navy" src="img/mark-navy.svg" alt=""><img class="l-white" src="img/mark-white.svg" alt="">Metro Man Force</a>
+    <nav class="links" aria-label="Main"><a href="#sites">Sites we guard</a><a href="#founder">Founder</a><a href="#start">How to start</a><a href="#office">Office</a></nav>
+    <button class="theme" type="button" aria-label="Switch theme">Dark</button>
+    <a class="btn btn-red" href="https://wa.me/916374148157?text=Hello%20Metro%20Man%20Force%2C%20I%20would%20like%20a%20free%20site%20visit.">Book a free site visit</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="name" aria-label="Metro Man Force"><span>Metro</span><span>Man</span><span>Force</span></h1>
+      <p class="what">Security guards for apartments, hospitals, schools and IT companies in Madurai.</p>
+      <p class="lead">Background-checked, trained and checked on by a supervisor. A relief guard covers every leave day, and the support line is answered at any hour.</p>
+      <div class="acts">
+        <a class="btn btn-red" href="https://wa.me/916374148157?text=Hello%20Metro%20Man%20Force%2C%20I%20would%20like%20a%20free%20site%20visit.">Book a free site visit</a>
+        <a class="btn btn-line" href="tel:+916374148157">Call 63741 48157</a>
+      </div>
+    </div>
+    <svg class="post" viewBox="0 0 500 400" role="img" aria-label="Drawing of a guard on duty at a gate post with a boom barrier and a street lamp">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffecaa" stop-opacity=".9"/><stop offset="1" stop-color="#ffecaa" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="500" height="400" fill="url(#sky)"/>
+      <g fill="var(--wall)" opacity=".55"><rect x="0" y="170" width="60" height="140"/><rect x="66" y="130" width="70" height="180"/><rect x="142" y="190" width="50" height="120"/><rect x="380" y="150" width="54" height="160"/><rect x="440" y="110" width="60" height="200"/></g>
+      <g fill="var(--win)" opacity=".8"><rect x="80" y="150" width="8" height="10"/><rect x="100" y="170" width="8" height="10"/><rect x="118" y="150" width="8" height="10"/><rect x="452" y="130" width="8" height="10"/><rect x="470" y="160" width="8" height="10"/><rect x="392" y="175" width="8" height="10"/><rect x="14" y="190" width="8" height="10"/></g>
+      <rect x="0" y="250" width="500" height="60" fill="var(--wall)"/>
+      <rect x="0" y="246" width="500" height="6" fill="var(--khaki)"/>
+      <rect x="0" y="310" width="500" height="90" fill="var(--ground)"/>
+      <!-- lamp -->
+      <rect x="430" y="150" width="6" height="160" fill="#22305a"/><rect x="408" y="146" width="34" height="8" rx="3" fill="#22305a"/>
+      <polygon class="beam" points="412,154 360,310 470,310 440,154" fill="url(#glow)" style="opacity:var(--lamp-o,1)"/>
+      <rect x="408" y="152" width="14" height="4" fill="#ffe9a0"/>
+      <!-- cabin -->
+      <rect x="40" y="180" width="130" height="130" fill="#f2f4f9"/>
+      <rect x="34" y="170" width="142" height="16" fill="var(--red)"/>
+      <rect x="58" y="204" width="70" height="46" fill="var(--win)"/>
+      <rect x="140" y="214" width="20" height="96" fill="#c9cfdc"/>
+      <text x="105" y="284" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="800" font-size="20" fill="#0e1d4a">SECURITY</text>
+      <!-- barrier -->
+      <rect x="196" y="262" width="16" height="48" fill="#0e1d4a"/>
+      <g><rect x="208" y="266" width="250" height="10" fill="#fff"/><rect x="230" y="266" width="24" height="10" fill="var(--red)"/><rect x="278" y="266" width="24" height="10" fill="var(--red)"/><rect x="326" y="266" width="24" height="10" fill="var(--red)"/><rect x="374" y="266" width="24" height="10" fill="var(--red)"/><rect x="422" y="266" width="24" height="10" fill="var(--red)"/></g>
+      <!-- guard: khaki uniform, navy beret, back straight -->
+      <g transform="translate(250 196)">
+        <ellipse cx="18" cy="118" rx="30" ry="5" fill="#000" opacity=".25"/>
+        <rect x="4" y="66" width="12" height="50" rx="3" fill="#1d2740"/><rect x="20" y="66" width="12" height="50" rx="3" fill="#1d2740"/>
+        <rect x="2" y="112" width="16" height="7" rx="2" fill="#0b0f1c"/><rect x="18" y="112" width="16" height="7" rx="2" fill="#0b0f1c"/>
+        <path d="M0 26 Q18 18 36 26 L38 70 L-2 70 Z" fill="var(--khaki)"/>
+        <rect x="-2" y="62" width="40" height="6" fill="#3b2f1e"/>
+        <rect x="-9" y="28" width="9" height="38" rx="4" fill="var(--khaki)"/><rect x="36" y="28" width="9" height="38" rx="4" fill="var(--khaki)"/>
+        <circle cx="-5" cy="68" r="4.5" fill="#8a5a3c"/><circle cx="41" cy="68" r="4.5" fill="#8a5a3c"/>
+        <rect x="24" y="34" width="9" height="6" fill="var(--red)"/>
+        <rect x="13" y="14" width="10" height="10" fill="#8a5a3c"/>
+        <ellipse cx="18" cy="6" rx="11" ry="12" fill="#8a5a3c"/>
+        <path d="M6 0 Q8 -12 22 -10 Q32 -8 31 0 Z" fill="var(--navy)"/><circle cx="27" cy="-5" r="2.4" fill="var(--red)"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="board" aria-label="Duty board">
+  <div class="wrap">
+    <div class="cell"><div class="k">Madurai time</div><div class="v" id="clock">--:--</div></div>
+    <div class="cell"><div class="k">Shift on duty now</div><div class="v" id="shift">Day <small>8 a.m. to 8 p.m.</small></div></div>
+    <div class="cell"><div class="k">Support line</div><div class="v"><span class="pulse" aria-hidden="true"></span>Open <small>24×7</small></div></div>
+    <div class="cell"><div class="k">Guarding Madurai since</div><div class="v">2024</div></div>
+  </div>
+</section>
+
+<section class="band" id="sites">
+  <div class="wrap">
+    <div class="head"><h2>The posts we guard</h2><p>Four kinds of sites, each with duties of its own. Every post gets a supervisor visit and a relief guard.</p></div>
+    <table class="register">
+      <thead><tr><th scope="col">Post</th><th scope="col">What the guard does</th><th scope="col">Shifts</th></tr></thead>
+      <tbody>
+        <tr><td>Apartments</td><td>Gate and lobby duty, visitor and vehicle registers, night rounds of parking and terraces.<br><span class="tag">Visitor register</span><span class="tag">Night rounds</span></td><td>Day and night</td></tr>
+        <tr><td>Hospitals</td><td>Emergency entrance kept clear, visiting hours and attendant passes checked, crowds handled calmly.<br><span class="tag">Ambulance bay</span><span class="tag">Visitor passes</span></td><td>Round the clock</td></tr>
+        <tr><td>Schools</td><td>Gate control at arrival and dismissal, children handed only to registered guardians, bus bay marshalled.<br><span class="tag">Guardian list</span><span class="tag">Bus bay</span></td><td>School hours and nights</td></tr>
+        <tr><td>IT companies</td><td>Access cards checked with no tailgating, laptop in-and-out register, server rooms covered at night and weekends.<br><span class="tag">Access control</span><span class="tag">Asset register</span></td><td>Day, night and weekends</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="founder" id="founder">
+  <div class="wrap">
+    <img src="img/owner-cutout.webp" alt="Karunakaran S, founder of Metro Man Force" width="822" height="1060" loading="lazy">
+    <div class="txt">
+      <p class="role">Founder, Ex-Army</p>
+      <h2>Karunakaran S</h2>
+      <p style="font-size:19px">After serving in the Army and many years in security services, he started Metro Man Force in 2024. He visits every new site himself before a guard is posted.</p>
+      <ul>
+        <li>A written plan for each site, agreed with you</li>
+        <li>Guards briefed, in uniform and checked day and night</li>
+        <li>One number for everything: 63741 48157</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <div class="head"><h2>Starting with us takes three steps</h2></div>
+    <ol class="steps">
+      <li><h3>Free site visit</h3><p>We walk your premises and note the risks.</p></li>
+      <li><h3>Written quotation</h3><p>Posts, shifts and cost, set out plainly.</p></li>
+      <li><h3>Guards on duty</h3><p>On your date, with a supervisor checking in from week one.</p></li>
+    </ol>
+    <div class="checks">
+      <div><b>Background-checked</b><p>Identity, address and history checked before posting.</p></div>
+      <div><b>Trained</b><p>Access control, patrolling, fire-safety basics, polite conduct.</p></div>
+      <div><b>QR ID card</b><p>Scan a guard's card to confirm they are on our rolls.</p></div>
+      <div><b>No empty posts</b><p>A relief guard covers every leave day.</p></div>
+    </div>
+    <p class="small">PSARA licence and GST registration are shown on request.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="habits">
+  <div class="wrap">
+    <div class="head"><h2>Eight habits that stop most incidents</h2><p>Free advice from our supervisors for residents, staff and families.</p></div>
+    <div class="habits">
+      <div><b>Ask for ID, every time</b><p>Delivery staff, technicians and new visitors are logged at the gate.</p></div>
+      <div><b>Check your CCTV weekly</b><p>Cameras record, the time is right, footage is kept 30 days.</p></div>
+      <div><b>Call before you let in</b><p>The guard phones the flat or department to confirm a visitor.</p></div>
+      <div><b>Control the keys</b><p>Keep a key register. Change locks when a key goes missing.</p></div>
+      <div><b>No tailgating</b><p>One card, one person. Don't hold secure doors for strangers.</p></div>
+      <div><b>Know your fire exits</b><p>Exits clear, extinguishers in date, a drill twice a year.</p></div>
+      <div><b>Light the dark corners</b><p>Lights in parking, stairs and back gates stop most trouble.</p></div>
+      <div><b>Never share OTPs</b><p>No bank or courier asks for an OTP by phone. Hang up and report it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band office" id="office">
+  <div class="wrap">
+    <div>
+      <h2>Book a free site visit</h2>
+      <a class="phone" href="tel:+916374148157">+91 63741 48157</a>
+      <p>Call or WhatsApp, any hour of the day.</p>
+      <div class="acts">
+        <a class="btn btn-red" href="https://wa.me/916374148157?text=Hello%20Metro%20Man%20Force%2C%20I%20would%20like%20a%20free%20site%20visit.">Book on WhatsApp</a>
+        <a class="btn btn-line" href="mailto:metromanforce@gmail.com">Email us</a>
+      </div>
+    </div>
+    <div class="meta">
+      <address><span>Office</span>No. 14, Sowbhagya Nagar 2nd Cross Street, Thirunagar, Madurai, Tamil Nadu</address>
+      <p><span>Email</span>metromanforce@gmail.com</p>
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9.879876,78.047637">Get directions</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Metro Man Force, Madurai. Drawings made for this site.</div></footer>
+<div class="callbar"><a class="btn btn-line" href="tel:+916374148157">Call</a><a class="btn btn-red" href="https://wa.me/916374148157?text=Hello%20Metro%20Man%20Force%2C%20I%20would%20like%20a%20free%20site%20visit.">Book a site visit</a></div>
+<script>
+{
+  const root=document.documentElement, btn=document.querySelector('.theme');
+  const set=t=>{root.dataset.theme=t;btn.textContent=t==='dark'?'Light':'Dark';btn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme')};
+  set(root.dataset.theme==='dark'?'dark':'light');
+  btn.addEventListener('click',()=>{const n=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('mmf-theme',n)}catch(e){}set(n)});
+  const clock=document.getElementById('clock'), shift=document.getElementById('shift');
+  const tick=()=>{
+    const now=new Date(Date.now()+(5.5*60+new Date().getTimezoneOffset())*60000);
+    const h=now.getHours(), m=now.getMinutes();
+    clock.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+    shift.innerHTML=(h>=8&&h<20)?'Day <small>8 a.m. to 8 p.m.</small>':'Night <small>8 p.m. to 8 a.m.</small>';
+  };
+  tick(); setInterval(tick,15000);
+}
+</script>
+</body>
+</html>
