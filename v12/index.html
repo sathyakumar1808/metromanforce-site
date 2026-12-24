@@ -137,7 +137,7 @@ function scene(){if(still)return;var h=innerHeight;views.forEach(function(v,i){v
 var NIGHT=[['gate',.24,.26,1],['house',.5,0,0],['apartment',.62,.26,0],['hospital',.52,.36,0],['school',.46,.32,0],['server',.5,.36,0],['parking',.36,.28,3],['cctv',.05,.12,4,.34,0]];
 var DAYS=[['gate',.24,.26,5],['house',.5,0,0],['apartment',.62,.26,0],['hospital',.5,.3,0],['school',.5,.34,0],['server',.4,.3,0],['parking',.36,.28,0],['cctv',.05,.12,4,.34,0]];
 
-var day=R.dataset.look==='day',S=day?DAYS:NIGHT,REEL={day:77,night:39},N=0,H=1,cv=d.getElementById('c'),views=[].slice.call(d.querySelectorAll('.view'));
+var day=R.dataset.look==='day',S=day?DAYS:NIGHT,REEL={day:77,night:77},N=0,H=1,cv=d.getElementById('c'),views=[].slice.call(d.querySelectorAll('.view'));
 var gl=still?null:cv.getContext('webgl',{antialias:false,alpha:true,powerPreference:'high-performance'});
 var pos=S.map(function(){return 0}),run=pos.slice(),ease=null,reel1=0,reelE=0;
 function read(){var h=innerHeight;views.forEach(function(v,i){var r=v.getBoundingClientRect();pos[i]=i?clamp(1-r.top/h):1;if(v.hasAttribute('data-cover'))pos[i]=r.top<=h+2?1:0;run[i]=clamp((h*(i?1:0)-r.top)/(r.height+(i?h:0)*.6));
