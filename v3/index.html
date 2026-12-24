@@ -227,7 +227,7 @@ footer{padding:22px 0 90px;font-size:15px;color:var(--soft)}
 <section class="board" aria-label="Duty board">
   <div class="wrap">
     <div class="cell"><div class="k">Madurai time</div><div class="v" id="clock">--:--</div></div>
-    <div class="cell"><div class="k">Shift on duty now</div><div class="v" id="shift">Day <small>8 a.m. to 8 p.m.</small></div></div>
+    <div class="cell"><div class="k">Shift on duty now</div><div class="v" id="shift">Day</div></div>
     <div class="cell"><div class="k">Support line</div><div class="v"><span class="pulse" aria-hidden="true"></span>Open <small>24×7</small></div></div>
     <div class="cell"><div class="k">Guarding Madurai since</div><div class="v">2024</div></div>
   </div>
@@ -241,7 +241,7 @@ footer{padding:22px 0 90px;font-size:15px;color:var(--soft)}
       <tbody>
         <tr><td>Apartments</td><td>Gate and lobby duty, visitor and vehicle registers, night rounds of parking and terraces.<br><span class="tag">Visitor register</span><span class="tag">Night rounds</span></td><td>Day and night</td></tr>
         <tr><td>Hospitals</td><td>Emergency entrance kept clear, visiting hours and attendant passes checked, crowds handled calmly.<br><span class="tag">Ambulance bay</span><span class="tag">Visitor passes</span></td><td>Round the clock</td></tr>
-        <tr><td>Schools</td><td>Gate control at arrival and dismissal, children handed only to registered guardians, bus bay marshalled.<br><span class="tag">Guardian list</span><span class="tag">Bus bay</span></td><td>School hours and nights</td></tr>
+        <tr><td>Schools</td><td>Gate control at arrival and dismissal, children handed only to registered guardians, bus bay marshalled.<br><span class="tag">Guardian list</span><span class="tag">Bus bay</span></td><td>Arrival to dismissal</td></tr>
         <tr><td>IT companies</td><td>Access cards checked with no tailgating, laptop in-and-out register, server rooms covered at night and weekends.<br><span class="tag">Access control</span><span class="tag">Asset register</span></td><td>Day, night and weekends</td></tr>
       </tbody>
     </table>
@@ -254,9 +254,9 @@ footer{padding:22px 0 90px;font-size:15px;color:var(--soft)}
     <div class="txt">
       <p class="role">Founder, Ex-Army</p>
       <h2>Karunakaran S</h2>
-      <p style="font-size:19px">After serving in the Army and many years in security services, he started Metro Man Force in 2024. He visits every new site himself before a guard is posted.</p>
+      <p style="font-size:19px">After serving in the Army and many years in security services, he started Metro Man Force in 2024. Every new site starts with a visit.</p>
       <ul>
-        <li>A written plan for each site, agreed with you</li>
+        <li>A plan for each site, agreed with you</li>
         <li>Guards briefed, in uniform and checked day and night</li>
         <li>One number for everything: 63741 48157</li>
       </ul>
@@ -270,7 +270,7 @@ footer{padding:22px 0 90px;font-size:15px;color:var(--soft)}
     <ol class="steps">
       <li><h3>Free site visit</h3><p>We walk your premises and note the risks.</p></li>
       <li><h3>Written quotation</h3><p>Posts, shifts and cost, set out plainly.</p></li>
-      <li><h3>Guards on duty</h3><p>On your date, with a supervisor checking in from week one.</p></li>
+      <li><h3>Guards on duty</h3><p>Briefed, uniformed and checked by supervisors.</p></li>
     </ol>
     <div class="checks">
       <div><b>Background-checked</b><p>Identity, address and history checked before posting.</p></div>
@@ -330,7 +330,7 @@ footer{padding:22px 0 90px;font-size:15px;color:var(--soft)}
     const now=new Date(Date.now()+(5.5*60+new Date().getTimezoneOffset())*60000);
     const h=now.getHours(), m=now.getMinutes();
     clock.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
-    shift.innerHTML=(h>=8&&h<20)?'Day <small>8 a.m. to 8 p.m.</small>':'Night <small>8 p.m. to 8 a.m.</small>';
+    shift.innerHTML=(h>=8&&h<20)?'Day':'Night';
   };
   tick(); setInterval(tick,15000);
 }

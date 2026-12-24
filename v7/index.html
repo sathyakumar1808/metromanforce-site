@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Man Force: find the five risks</title>
+<meta name="description" content="Take the torch and find five security risks. Then let Metro Man Force check your apartment, hospital, school or IT company in Madurai.">
+<meta name="theme-color" content="#060a1c">
+<link rel="icon" href="img/mark-navy.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('mmf-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.dataset.theme=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* IDEA: the visitor holds the torch. Five real risks hide in the dark; finding them sells the free site visit.
+   TYPE: Archivo, from condensed to expanded. COLOUR: night navy, torch amber, brand red. Light theme is the same yard by day. */
+:root{--navy:#0e1d4a;--red:#e3141b;--amber:#ffd073;--bg:#060a1c;--ink:#fff;--soft:#b9c3df;--line:#2b3761;--panel:#111a3d;--lit:#ffd073;--dim:#2a355f;
+ --sky:#1a2558;--w1:#3d4a86;--w2:#4b5a9c;--w3:#2b3669;--gnd:#232d5a;--leaf:#2c6b57;--trim:#7f8cc4;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--ink:#0e1d4a;--soft:#3b4870;--line:#c9d1e6;--panel:#eef2fb;--lit:#e3141b;--dim:#c3cce3;
+ --sky:#a9d8ff;--w1:#f4c9a0;--w2:#ffdcb8;--w3:#d99f72;--gnd:#8b93ad;--leaf:#3f9b6c;--trim:#fff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.55 Archivo,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:.96;font-weight:800;text-wrap:balance;letter-spacing:-.02em}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1360px,100% - 2*max(4vw,20px));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:99px;background:var(--red);color:#fff;font:700 18px/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#bf0c12}.btn:active{transform:scale(.97)}
+.btn[hidden]{display:none}.btn.g{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}.btn.g:hover{background:#7f8cc444}
+
+.yard{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--sky);cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+:root[data-theme=light] .yard,.yard.on{cursor:default}
+.yard>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dark{transition:opacity .9s}:root[data-theme=light] #dark,.yard.on #dark{opacity:0;pointer-events:none}
+.spot{cursor:pointer;outline:none}.spot .ring{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s}
+.spot.ok .ring{stroke-dashoffset:0}.spot:focus-visible .ring{stroke-dashoffset:0;stroke:var(--amber)}
+.over{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;flex-direction:column;color:#fff}
+:root[data-theme=light] .over{color:var(--navy)}
+.over .btn,.over a,.over button{pointer-events:auto}
+.bar{display:flex;align-items:center;gap:10px;height:78px}
+.bar img{width:42px;height:42px;display:block}.bar .lg{margin-right:auto}
+:root[data-theme=dark] .n,:root[data-theme=light] .w{display:none}
+.over h1{font-size:clamp(50px,10.4vw,176px);font-weight:900;font-stretch:75%;letter-spacing:-.03em;line-height:.82;margin-top:.5vh}
+.over h1 span{display:inline-block;animation:fl 1.5s steps(1) both}.over h1 span:nth-child(2){animation-delay:.25s}.over h1 span:nth-child(3){animation-delay:.5s}
+@keyframes fl{0%{opacity:.08}18%{opacity:1}24%{opacity:.15}40%{opacity:.8}46%{opacity:.2}62%{opacity:1}68%{opacity:.5}76%,100%{opacity:1}}
+.over .say{font-size:clamp(18px,1.7vw,24px);font-weight:500;line-height:1.35;margin-top:18px;max-width:64ch}
+.note{margin-top:auto;margin-bottom:max(18px,2.6svh);background:var(--bg);color:var(--ink);border-radius:20px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 24px;align-items:center;pointer-events:auto}
+.count{font-weight:900;font-size:44px;font-stretch:75%;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note b{display:block;font-size:21px;line-height:1.25}.note p{color:var(--soft);line-height:1.4}
+.note .do{display:flex;gap:10px}
+
+.band{padding:clamp(80px,11vw,170px) 0}
+.band>.wrap>h2{font-size:clamp(34px,4.6vw,72px);font-stretch:88%}
+.site{display:grid;grid-template-columns:8fr 4fr;gap:4vw;align-items:center;padding:clamp(20px,3vw,44px) 0;border-bottom:1px solid var(--line)}
+.site h3{font-size:clamp(52px,11.6vw,196px);font-stretch:68%;font-weight:900;line-height:.86;letter-spacing:-.03em;color:transparent;background:linear-gradient(100deg,var(--lit) 48%,var(--dim) 52%) no-repeat;background-size:220% 100%;background-position:calc(100% - var(--p,1)*100%) 0;-webkit-background-clip:text;background-clip:text;padding-bottom:.06em;white-space:nowrap}
+.site p{color:var(--soft);font-size:20px;line-height:1.45}
+
+.radio{background:var(--navy);color:#fff}
+.radio .wrap{display:grid;grid-template-columns:4fr 7fr;gap:6vw;align-items:center}
+.radio h2{font-size:clamp(40px,5.4vw,86px);font-stretch:80%}
+.radio .l p{margin:20px 0 0;color:#cbd4ee;max-width:34ch}
+.set{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,44px);align-items:center}
+.set svg{width:clamp(110px,16vw,210px);height:auto;overflow:visible}
+.log{display:grid;gap:10px;min-height:330px;align-content:end}
+.log p{background:#1b2c66;border-radius:18px;padding:11px 18px;width:fit-content;max-width:100%;animation:pop .35s cubic-bezier(.3,1.5,.5,1) both}.log p.me{background:var(--amber);color:var(--navy);justify-self:end}
+.log small{display:block;font-weight:700;font-size:15px}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.wv rect{transform-box:fill-box;transform-origin:center;transform:scaleY(.15)}.talk .wv rect{animation:wv .5s ease-in-out infinite alternate}@keyframes wv{to{transform:scaleY(1)}}
+.led{fill:#5b6793}.talk .led{fill:#4dffb0}
+
+.boss .wrap{display:grid;grid-template-columns:5fr 6fr;gap:6vw;align-items:center}
+.lampc{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--amber);clip-path:circle(calc(var(--p,1)*50%) at 50% 50%)}
+.lampc img{position:absolute;left:50%;bottom:-3%;height:94%;width:auto;transform:translateX(-53%)}
+.boss h2{font-size:clamp(42px,6.4vw,104px);font-stretch:78%}.boss .tx p{margin-top:20px;max-width:44ch;font-size:21px;color:var(--soft)}.boss .tx b{color:var(--ink)}
+.boss .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px;margin-top:clamp(56px,8vw,110px)}
+.facts div{border-top:3px solid var(--ink);padding-top:16px}.facts b{font-size:24px;line-height:1.1;display:block;margin-bottom:8px}.facts p{color:var(--soft);line-height:1.45}
+
+.end{background:#060a1c;color:#fff;position:relative;overflow:hidden}
+:root[data-theme=light] .end{background:var(--navy)}
+.end h2{font-size:clamp(34px,4.6vw,72px)}
+.tel{display:block;width:fit-content;text-decoration:none;font-weight:900;font-stretch:70%;font-size:clamp(64px,17.4vw,290px);line-height:.9;letter-spacing:-.03em;margin:22px 0 30px;white-space:nowrap;color:transparent;background:radial-gradient(circle at var(--tx,30%) var(--ty,50%),#fff 0,var(--amber) 16vmax,#8c9cda 32vmax);-webkit-background-clip:text;background-clip:text}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.ft{display:flex;flex-wrap:wrap;gap:8px 44px;margin-top:60px;color:#c6cfea;font-size:17px}address{font-style:normal}
+@media(max-width:800px){
+  .note{grid-template-columns:auto 1fr;padding:14px 16px;border-radius:16px}.note .do{grid-column:1/-1}.note .do .btn{flex:1;padding:0 12px;font-size:16px;min-height:48px}.count{font-size:34px}.note b{font-size:18px}.note p{font-size:16px;line-height:1.35}
+  .bar .btn{display:none}.over .say{margin-top:12px;font-size:17px}
+  .over h1{font-size:min(20.5vw,13svh)}.yard{min-height:790px}
+  .site,.radio .wrap,.boss .wrap{grid-template-columns:1fr;gap:12px}.radio .wrap,.boss .wrap{gap:40px}
+  .boss .facts{grid-template-columns:1fr 1fr;gap:28px 20px}.site h3{font-size:min(19vw,100px)}
+  .log{min-height:360px}.log p{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="top">
+<section class="yard" id="yard" aria-label="A yard at night with five security risks to find">
+  <svg id="sc" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="over"><div class="wrap" style="height:100%;display:flex;flex-direction:column">
+    <div class="bar"><a class="lg" href="#top" aria-label="Metro Man Force"><img class="w" src="img/mark-white.svg" alt=""><img class="n" src="img/mark-navy.svg" alt=""></a><button class="btn g" id="th" type="button" style="display:inline-flex">Day</button><a class="btn" href="#contact">Book a free site visit</a></div>
+    <h1><span>Metro</span> <span>Man</span>&nbsp;<span>Force</span></h1>
+    <p class="say">Security guards for Madurai's apartments, hospitals, schools and IT companies. Five risks are hiding in this yard. Can you spot them like a guard does?</p>
+    <div class="note" id="note" aria-live="polite"><div class="count" id="count">0 of 5</div><div><b id="nt">Take the torch</b><p id="np">Move it around the yard and tap anything that looks wrong.</p></div><div class="do"><button class="btn g" id="lights" type="button">Lights on</button><a class="btn" id="cta" hidden href="https://wa.me/916374148157?text=Hello%20Metro%20Man%20Force%2C%20I%20would%20like%20a%20free%20site%20visit.">Check my site for free</a></div></div>
+  </div></div>
+</section>
+
+<section class="band" id="sites"><div class="wrap"><h2>Where our guards stand</h2>
+  <div class="site"><h3>Apartments</h3><p>Gate and lobby guards, visitor and vehicle registers, night patrols of parking and terraces.</p></div>
+  <div class="site"><h3>Hospitals</h3><p>Emergency entrance kept clear, visiting hours controlled, attendant passes checked.</p></div>
+  <div class="site"><h3>Schools</h3><p>Gate control at arrival and dismissal. Children leave only with registered guardians.</p></div>
+  <div class="site"><h3>IT companies</h3><p>Access-card checks, laptop register, night and weekend guarding of server rooms.</p></div>
+</div></section>
+
+<section class="band radio"><div class="wrap">
+  <div class="l"><h2>Radio the gate</h2><p>Supervisors check on guards day and night. Press the button to see how a check goes.</p><p><button class="btn" id="ptt" type="button">Press to talk</button></p></div>
+  <div class="set" id="set"><svg viewBox="0 0 120 260" aria-hidden="true"><rect x="22" y="0" width="13" height="80" rx="6" fill="#050817"/><rect x="82" y="46" width="18" height="24" rx="4" fill="#050817"/><rect x="10" y="62" width="100" height="196" rx="16" fill="#1a2247" stroke="#050817" stroke-width="5"/><rect x="24" y="82" width="72" height="44" rx="5" fill="#ffd073"/><g class="wv" fill="#0e1d4a" id="wv"></g><circle class="led" cx="92" cy="142" r="5"/><g fill="#050817"><rect x="28" y="156" width="64" height="7" rx="3"/><rect x="28" y="172" width="64" height="7" rx="3"/><rect x="28" y="188" width="64" height="7" rx="3"/><rect x="28" y="204" width="64" height="7" rx="3"/></g><rect x="3" y="100" width="10" height="46" rx="4" fill="#e3141b"/></svg><div class="log" id="log" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band boss" id="founder"><div class="wrap">
+  <div class="lampc" id="lampc"><img src="img/owner-cutout.webp" alt="Karunakaran S, founder of Metro Man Force" width="822" height="1060" loading="lazy"></div>
+  <div class="tx"><h2>Karunakaran S</h2><p><b>Founder, ex-Army.</b> After the Army and many years working in security services, he started Metro Man Force in 2024.</p><p>Every new site starts with a visit and a plan agreed together.</p></div>
+</div><div class="wrap facts"><div><b>Verified</b><p>Identity, address and background checks before anyone is deployed.</p></div><div><b>Trained</b><p>Access control, patrolling and fire safety basics.</p></div><div><b>QR ID card</b><p>Scan it to confirm a guard is an active employee.</p></div><div><b>Relief guards</b><p>They cover leave, so your site is never left open.</p></div></div></section>
+
+<section class="band end" id="contact"><div class="wrap"><h2>We answer at any hour</h2><a class="tel" id="tel" href="tel:+916374148157">63741 48157</a>
+  <div class="acts"><a class="btn" href="https://wa.me/916374148157?text=Hello%20Metro%20Man%20Force%2C%20I%20would%20like%20a%20free%20site%20visit.">Book a free site visit</a><a class="btn g" href="https://www.google.com/maps/dir/?api=1&amp;destination=9.879876,78.047637">Get directions</a></div>
+  <div class="ft"><address>No. 14, Sowbhagya Nagar, 2nd Cross Street, Thirunagar, Madurai</address><a href="mailto:metromanforce@gmail.com">metromanforce@gmail.com</a><span>PSARA licence and GST registration shown on request</span></div>
+</div></section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=v=>Math.max(0,Math.min(1,v));
+const RK=[['The back gate is open','One card, one person. Never hold a secure door open for people you don\'t know.'],['The exit is blocked','Keep fire exits clear and run a short evacuation drill twice a year.'],['The stairway is dark','Working lights in stairways and parking prevent more trouble than any lock.'],['A key is in the lock','Keep a key register. Change the lock when a key goes missing.'],['The camera sees nothing','Check your CCTV weekly: is it recording, and is the date right?']];
+const q=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+// each risk is drawn around its own 0,0 (centre of the ring)
+const ART=[
+`${q(-92,-120,14,250,'var(--w3)')}${q(84,-120,14,250,'var(--w3)')}${q(-78,-112,162,242,'#050817')}<path d="M-78 -112L-18 -84V148L-78 130Z" fill="var(--trim)"/><path d="M-66 -92V126M-54 -88V130M-42 -84V134M-30 -78V140" stroke="#28356d" stroke-width="5"/><path d="M-10 128h44v22h-44z" fill="#c4502f"/>`,
+`${q(-70,-130,140,260,'#1f7a54')}${q(-58,-116,116,234,'#2a9468')}${q(-46,-10,92,12,'#d7dcec')}${q(-52,-172,104,32,'#0a7d4f','rx="5"')}<text y="-148" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="24" fill="#fff">Exit</text>${q(-84,50,92,80,'#c98d4b')}${q(-84,50,92,12,'#a8713a')}${q(4,66,78,64,'#d79c5a')}${q(-50,-6,74,58,'#dba665')}${q(-22,-6,16,58,'#f0d3a4')}${q(-46,62,16,68,'#f0d3a4')}`,
+`${q(-90,-120,180,250,'#141c40')}<path d="M-90 130V96H-50V62H-10V28H30V-6H90V130Z" fill="var(--trim)"/><path d="M-90 96H-50V62H-10V28H30V-6H90" stroke="#28356d" stroke-width="6" fill="none"/><g transform="translate(-20 -84) rotate(16)">${q(-54,-7,108,14,'#5d688f','rx="6"')}${q(-46,5,92,6,'#39436e')}</g><path d="M-68 -120V-98M30 -120V-72" stroke="#5d688f" stroke-width="4"/>`,
+`${q(-70,-130,140,260,'#7a3420')}${q(-54,-112,46,96,'#96462e')}${q(8,-112,46,96,'#96462e')}${q(-54,4,108,108,'#96462e')}<circle cx="46" cy="2" r="15" fill="#ffd073"/><path d="M46 2v36" stroke="#e8ecf8" stroke-width="7"/><circle cx="46" cy="54" r="15" fill="none" stroke="#e8ecf8" stroke-width="7"/><path d="M46 69v26" stroke="#e8ecf8" stroke-width="3"/>${q(33,92,26,32,'#e3141b','rx="4"')}`,
+`${q(-6,-20,12,300,'#8d99c9')}${q(-6,-30,60,10,'#8d99c9')}<g transform="translate(-6 14) rotate(62)">${q(-12,-20,92,40,'#e8ecf8','rx="8"')}${q(76,-14,14,28,'#0e1d4a')}</g><path d="M8 -20C60 10 66 50 40 74" fill="none" stroke="#050817" stroke-width="5"/><path d="M34 70l12 10M44 66l2 16" stroke="#ff7a3d" stroke-width="4"/>`];
+const spot=(i,x,y,s,r)=>`<g class="spot" data-i="${i}" data-x="${x}" data-y="${y}" role="button" tabindex="0" aria-label="${RK[i][0]}" transform="translate(${x} ${y}) scale(${s})">${ART[i]}<circle r="${r}" fill="transparent"/><path class="ring" pathLength="1" d="M${-r*.7} ${-r*.75}A${r} ${r} 0 1 1 ${-r*.9} ${-r*.5}"/></g>`;
+const win=(x,y,w=70,h=86)=>q(x-6,y-6,w+12,h+12,'var(--trim)')+q(x,y,w,h,'#26346f')+q(x+w/2-3,y,6,h,'var(--trim)');
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${q(-8,-120,16,120,'#3a2b3f')}<circle cy="-160" r="74" fill="var(--leaf)"/><circle cx="-48" cy="-120" r="48" fill="var(--leaf)"/><circle cx="48" cy="-124" r="52" fill="var(--leaf)"/></g>`;
+const desk=()=>`${q(0,0,1600,900,'var(--sky)')}${q(250,330,1000,440,'var(--w1)')}${q(236,316,1028,20,'var(--w3)')}${q(250,500,1000,10,'var(--w2)')}${[300,440,600,760,920,1080].map(x=>win(x,370,80,92)).join('')}${q(0,560,250,210,'var(--w2)')}${q(0,550,250,14,'var(--w3)')}${q(1250,560,350,210,'var(--w2)')}${q(1250,550,350,14,'var(--w3)')}${tree(1530,770,1.2)}${tree(40,770,.9)}${q(0,768,1600,140,'var(--gnd)')}${spot(0,150,650,.92,136)}${spot(1,420,650,.92,136)}${spot(2,720,650,.92,132)}${spot(3,1050,650,.92,132)}${spot(4,1370,510,.95,108)}`;
+const phone=()=>`${q(0,0,462,1000,'var(--sky)')}${q(0,436,462,320,'var(--w1)')}${q(0,424,462,14,'var(--w3)')}${q(0,556,462,6,'var(--w2)')}${win(34,462,44,62)}${win(100,462,44,62)}${q(0,744,462,260,'var(--gnd)')}${spot(4,372,480,.46,124)}${spot(2,232,502,.42,136)}${spot(0,82,668,.57,136)}${spot(1,226,668,.57,136)}${spot(3,382,668,.57,132)}`;
+const found=new Set();let W=1600,H=900,mob=null,tx=800,ty=600,gx=800,gy=600,auto=true,seen=true,yard=$('#yard'),sc=$('#sc');
+const note=(a,b)=>{$('#nt').textContent=a;$('#np').textContent=b};
+function build(){const m=innerWidth<800&&innerHeight>innerWidth;if(m===mob)return;mob=m;[W,H]=m?[462,1000]:[1600,900];sc.setAttribute('viewBox',`0 0 ${W} ${H}`);const R=m?120:215;
+ sc.innerHTML=`<defs><radialGradient id="g"><stop offset=".45" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="warm"><stop stop-color="#ffd073" stop-opacity=".3"/><stop offset="1" stop-color="#ffd073" stop-opacity="0"/></radialGradient><mask id="mk" maskUnits="userSpaceOnUse" x="-600" y="-600" width="${W+1200}" height="${H+1200}"><rect x="-600" y="-600" width="${W+1200}" height="${H+1200}" fill="#fff"/><g id="holes"></g><circle id="tc" r="${R}" fill="url(#g)"/></mask></defs>${m?phone():desk()}<g id="dark" pointer-events="none"><rect x="-600" y="-600" width="${W+1200}" height="${H+1200}" fill="#050817" fill-opacity=".965" mask="url(#mk)"/><circle id="wm" r="${R}" fill="url(#warm)"/></g>`;
+ tx=gx=W*.5;ty=gy=H*.72;$$('.spot').forEach(g=>{const i=+g.dataset.i;if(found.has(i)){g.classList.add('ok');hole(g)}g.onclick=()=>hit(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(i)}};g.onfocus=()=>{auto=false;gx=+g.dataset.x;gy=+g.dataset.y}})}
+const hole=g=>$('#holes').insertAdjacentHTML('beforeend',`<circle cx="${g.dataset.x}" cy="${g.dataset.y}" r="${mob?74:130}" fill="url(#g)"/>`);
+function hit(i){const g=$(`.spot[data-i="${i}"]`);if(!found.has(i)){found.add(i);g.classList.add('ok');hole(g)}$('#count').textContent=found.size+' of 5';note(...RK[i]);
+ if(found.size===5)setTimeout(()=>{yard.classList.add('on');$('#lights').hidden=true;$('#cta').hidden=false;note('You have a guard\'s eye','We look for the same things on a free site visit, then send a written quotation.')},calm?0:2600)}
+$('#lights').onclick=()=>{const on=yard.classList.toggle('on');$('#lights').textContent=on?'Lights off':'Lights on'};
+const pt=e=>{const m=sc.getScreenCTM();if(!m)return;if(e.type==='pointermove'&&!e.movementX&&!e.movementY)return;auto=false;gx=(e.clientX-m.e)/m.a;gy=(e.clientY-m.f)/m.d};
+yard.addEventListener('pointermove',pt);yard.addEventListener('pointerdown',pt);
+function loop(t){if(!seen)return;if(auto&&!calm){gx=W*(.5+.4*Math.sin(t/2600));gy=H*(.7+.09*Math.sin(t/1500))}tx+=(gx-tx)*(calm?1:.16);ty+=(gy-ty)*(calm?1:.16);for(const e of [$('#tc'),$('#wm')]){e.setAttribute('cx',tx.toFixed(1));e.setAttribute('cy',ty.toFixed(1))}requestAnimationFrame(loop)}
+build();new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was)requestAnimationFrame(loop)}).observe(yard);requestAnimationFrame(loop);
+const th=$('#th'),lab=()=>{const d=root.dataset.theme==='dark';th.textContent=d?'Day':'Night';th.setAttribute('aria-label',`Switch to ${d?'light':'dark'} theme`);$('#lights').style.display=d?'':'none';if(!found.size)note(d?'Take the torch':'Look around the yard',d?'Move it around the yard and tap anything that looks wrong.':'Tap anything that looks wrong. Switch to night to use a torch.')};lab();
+th.onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('mmf-theme',n)}catch(e){}lab()};
+// scroll-lit words and founder
+const lit=$$('.site h3'),lc=$('#lampc'),sc2=()=>{if(calm)return;lit.forEach(e=>e.style.setProperty('--p',cl((innerHeight*.92-e.getBoundingClientRect().top)/(innerHeight*.42))));lc.style.setProperty('--p',cl((innerHeight-lc.getBoundingClientRect().top)/(innerHeight*.62)))};
+addEventListener('scroll',sc2,{passive:true});addEventListener('resize',()=>{build();sc2()});sc2();
+const tel=$('#tel');$('#contact').addEventListener('pointermove',e=>{const b=tel.getBoundingClientRect();tel.style.setProperty('--tx',e.clientX-b.left+'px');tel.style.setProperty('--ty',e.clientY-b.top+'px')});
+// radio
+$('#wv').innerHTML=Array.from({length:11},(_,i)=>`<rect x="${30+i*5.6}" y="${90}" width="3.4" height="28" style="animation-delay:-${(i*37%50)/100}s"/>`).join('');
+const LN=[[1,'Supervisor','Main gate, are you awake?'],[0,'Guard','Wide awake. Gate is locked, register is up to date.'],[1,'Supervisor','Back stairway?'],[0,'Guard','Light is out there. I have reported it and added a round.'],[1,'Supervisor','Good. Carry on.']];let ln=0;
+const speak=()=>{if(ln>=LN.length){ln=0;$('#log').innerHTML=''}const [me,w,t]=LN[ln++];$('#log').insertAdjacentHTML('beforeend',`<p class="${me?'me':''}"><small>${w}</small>${t}</p>`);const s=$('#set');s.classList.add('talk');clearTimeout(speak.t);speak.t=setTimeout(()=>s.classList.remove('talk'),1500);$('#ptt').textContent=ln>=LN.length?'Start again':'Press to talk'};
+$('#ptt').onclick=speak;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){speak();o.disconnect()}},{threshold:.5}).observe($('#set'));
+}
+</script>
+</body></html>
